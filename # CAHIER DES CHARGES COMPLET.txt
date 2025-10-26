@@ -1,0 +1,755 @@
+# CAHIER DES CHARGES COMPLET
+## PLATEFORME LOUGALO - MARKETPLACE LOCALE MULTISERVICES
+
+---
+
+## 1. PRÉSENTATION DU PROJET
+
+### 1.1 Contexte et Problématique
+
+La région de Louga au Sénégal fait face à un développement économique ralenti en raison de plusieurs facteurs :
+- Faible visibilité des acteurs économiques locaux
+- Manque de canaux de commercialisation efficaces
+- Absence d'une plateforme centralisée pour connecter l'offre et la demande
+- Difficulté pour les visiteurs/clients à localiser les services et produits disponibles
+- Économie informelle peu structurée et non digitalisée
+
+### 1.2 Objectifs du Projet
+
+**Objectif Principal :**
+Créer une plateforme marketplace digitale révolutionnaire permettant à tous les acteurs économiques de la région de Louga d'avoir une visibilité en ligne et de connecter directement avec leurs clients potentiels.
+
+**Objectifs Spécifiques :**
+- Digitaliser l'économie locale de Louga
+- Offrir une vitrine professionnelle aux commerçants, artisans et prestataires
+- Faciliter la mise en relation entre vendeurs/prestataires et clients
+- Structurer l'offre de services et produits par catégories
+- Créer un modèle économique durable (1 publication gratuite, puis payante)
+- Générer des revenus pour la maintenance et le développement de la plateforme
+
+### 1.3 Portée du Projet
+
+**Secteurs Couverts :**
+- Agriculture et élevage
+- Commerce (vêtements, chaussures, téléphones, électroménager, vaisselle, etc.)
+- Hôtellerie et restauration
+- Éducation et formation (cours privés, à domicile)
+- Artisanat (peintres, carreleurs, menuisiers, soudeurs, etc.)
+- Mécanique (automobile, moto)
+- Construction (maçons, plombiers, électriciens)
+- Immobilier (location maisons, appartements, voitures)
+- Services à la personne (femmes de ménage, gardes d'enfants, etc.)
+- Transport et voyage
+- Tout autre service ou produit local
+
+---
+
+## 2. ARCHITECTURE DES UTILISATEURS
+
+### 2.1 Administrateur (Super Admin)
+
+**Rôle :** Contrôle total de la plateforme
+
+**Droits et Fonctionnalités :**
+
+#### Gestion des Comptes
+- Créer, modifier, suspendre et supprimer des comptes (gestionnaires, vendeurs)
+- Consulter l'historique complet des activités de tous les utilisateurs
+- Réinitialiser les mots de passe
+- Attribuer et retirer les rôles (gestionnaire, vendeur)
+- Gérer les statuts des comptes (actif, suspendu, banni)
+
+#### Gestion des Publications
+- Valider ou rejeter toutes les publications en attente
+- Modifier le contenu des publications si nécessaire
+- Supprimer les publications (non conformes, expirées, frauduleuses)
+- Mettre en avant des publications (épinglage, featured)
+- Gérer les signalements de publications
+- Archiver les anciennes publications
+
+#### Gestion Financière
+- Paramétrer les frais de publication par catégorie
+- Définir les offres promotionnelles (périodes gratuites, réductions)
+- Consulter le tableau de bord financier (revenus, publications payantes)
+- Gérer les limites de publications gratuites par vendeur
+- Valider les preuves de paiement (captures Wave/Orange Money/Free Money)
+- Suivre l'historique des paiements par vendeur
+- Générer des reçus/confirmations de paiement
+
+#### Paramétrage de la Plateforme
+- Gérer les catégories et sous-catégories de services/produits
+- Configurer les options de filtrage
+- Modifier les textes et contenus statiques (CGU, FAQ, etc.)
+- Gérer les bannières et publicités internes
+- Configurer les notifications (email, SMS, WhatsApp)
+- Paramétrer les moyens de contact (téléphone, WhatsApp, chat)
+
+#### Statistiques et Rapports
+- Tableau de bord global (utilisateurs actifs, publications, revenus)
+- Statistiques par catégorie
+- Rapports d'activité mensuel/annuel
+- Analyse des comportements visiteurs
+- Taux de conversion (visiteur → contact)
+
+#### Communication
+- Envoyer des notifications aux gestionnaires et vendeurs
+- Gérer les messages WhatsApp pour les validations de paiement
+- Système de messagerie interne
+- Gestion des annonces importantes (maintenance, nouvelles fonctionnalités)
+
+### 2.2 Gestionnaire (Modérateur)
+
+**Rôle :** Assister l'administrateur avec des droits limités
+
+**Droits et Fonctionnalités :**
+
+#### Gestion des Publications (Principale mission)
+- Consulter toutes les publications en attente
+- Valider ou rejeter les publications selon les critères définis
+- Demander des modifications aux vendeurs
+- Vérifier la conformité des contenus (images, descriptions, prix)
+- Gérer les signalements de publications
+- Modifier les publications (fautes, informations manquantes)
+- **RESTRICTION :** Ne peut PAS supprimer définitivement les publications
+
+#### Gestion des Utilisateurs Vendeurs
+- Consulter la liste complète des vendeurs
+- Modifier les informations des vendeurs (contacts, adresses)
+- Suspendre temporairement un compte vendeur (en cas de problème)
+- Débloquer les comptes suspendus
+- **RESTRICTION :** Ne peut PAS supprimer de comptes
+- **RESTRICTION :** Ne peut PAS créer ou gérer des comptes gestionnaires
+
+#### Support et Assistance
+- Répondre aux questions des vendeurs
+- Guider les vendeurs dans la création de publications
+- Traiter les réclamations basiques
+- Documenter les problèmes complexes pour l'admin
+
+#### Consultation (Lecture seule)
+- Consulter les statistiques générales
+- Accéder aux historiques de publications
+- Voir les paramètres financiers (sans pouvoir les modifier)
+
+**RESTRICTIONS IMPORTANTES :**
+- ❌ Ne peut PAS paramétrer les frais
+- ❌ Ne peut PAS supprimer définitivement des éléments
+- ❌ Ne peut PAS gérer d'autres gestionnaires
+- ❌ Ne peut PAS modifier les paramètres globaux de la plateforme
+- ❌ Ne peut PAS accéder aux données financières détaillées
+
+### 2.3 Vendeur / Prestataire de Services
+
+**Rôle :** Publier et gérer ses offres de produits/services
+
+**Processus d'Inscription :**
+1. Création de compte avec informations obligatoires :
+   - Nom complet / Nom de l'entreprise
+   - Numéro de téléphone (vérifié par SMS)
+   - WhatsApp (obligatoire)
+   - Email (optionnel mais recommandé)
+   - Adresse physique complète (quartier, rue, point de repère)
+   - Catégorie principale d'activité
+   - Photo de profil (optionnelle)
+   - Pièce d'identité ou registre de commerce (pour vérification)
+
+**Droits et Fonctionnalités :**
+
+#### Gestion de Profil
+- Modifier ses informations personnelles
+- Mettre à jour son adresse et contacts
+- Ajouter une description de son activité
+- Changer sa photo de profil
+- Gérer ses horaires de disponibilité
+
+#### Création de Publications
+
+**Informations Requises par Publication :**
+- Titre (court et accrocheur, max 80 caractères)
+- Catégorie et sous-catégorie
+- Description détaillée (min 50 caractères, max 2000 caractères)
+- Prix (fixe, négociable, ou sur devis)
+- État du produit (Neuf, Occasion, Reconditionné)
+- Images (minimum 1, maximum 5)
+  - Format accepté : JPG, PNG, WebP
+  - Taille maximale par image : 5 MB
+  - Résolution recommandée : 1200x800px
+- Localisation précise (quartier de Louga)
+- Disponibilité (En stock, Sur commande, Disponible immédiatement)
+- Conditions de vente/prestation (livraison, garantie, etc.)
+- Mots-clés (pour améliorer la recherche)
+
+**Processus de Publication :**
+1. Vendeur remplit le formulaire de publication
+2. Soumet la publication → Statut "En attente de validation"
+3. Gestionnaire/Admin vérifie et valide ou rejette
+4. **Si 1ère publication :** Validation automatique + Publication gratuite
+5. **Si 2ème publication et plus :**
+   - Notification "Publication en attente de paiement"
+   - Vendeur voit les frais à payer selon la catégorie
+   - Vendeur effectue le paiement (Wave/Orange Money/Free Money)
+   - Vendeur envoie la preuve de paiement par WhatsApp/Message à l'admin
+   - Admin vérifie et valide le paiement
+   - Publication mise en ligne
+
+#### Gestion de ses Publications
+- Consulter toutes ses publications (actives, en attente, rejetées, expirées)
+- Modifier ses publications actives
+- Renouveler une publication expirée
+- Marquer un produit comme "Vendu" ou service comme "Non disponible"
+- Supprimer ses propres publications
+- Consulter les statistiques (vues, contacts reçus)
+
+#### Système de Notifications
+- Notification quand une publication est validée/rejetée
+- Alerte quand une publication arrive à expiration
+- Notification des messages/contacts reçus
+- Rappel pour renouveler les publications
+
+#### Gestion des Contacts
+- Voir le nombre de personnes ayant cliqué sur ses contacts
+- Historique des demandes de chat en ligne (si activé)
+- **IMPORTANT :** Les contacts directs (appels, WhatsApp) se font en dehors de la plateforme
+
+**Limitations :**
+- 1 publication gratuite par compte
+- À partir de la 2ème publication : paiement obligatoire
+- Maximum 5 images par publication
+- Durée de publication : 30, 60 ou 90 jours (selon abonnement payé)
+- Ne peut pas contacter d'autres vendeurs via la plateforme
+
+### 2.4 Visiteur (Utilisateur Non-Inscrit)
+
+**Rôle :** Consulter et rechercher des produits/services sans créer de compte
+
+**Accès et Fonctionnalités :**
+
+#### Navigation Libre
+- Accès à toutes les publications actives
+- Navigation par catégories et sous-catégories
+- Recherche par mots-clés
+- Consultation illimitée sans inscription
+
+#### Système de Filtrage Avancé
+Le visiteur peut filtrer les résultats selon :
+
+**Filtres de Base :**
+- Catégorie principale
+- Sous-catégorie
+- Localisation (quartier de Louga)
+- Fourchette de prix (min - max)
+- État (Neuf, Occasion, Reconditionné)
+
+**Filtres Avancés :**
+- Date de publication (Plus récent, Plus ancien)
+- Type de prix (Prix fixe, Négociable, Sur devis)
+- Disponibilité (En stock, Sur commande)
+- Vendeur (Particulier, Professionnel)
+- Avec images uniquement
+- Avec livraison possible
+
+**Tri des Résultats :**
+- Pertinence
+- Prix croissant/décroissant
+- Date (plus récent en premier)
+- Popularité (plus consultés)
+- Distance (si géolocalisation activée)
+
+#### Consultation d'une Publication
+- Voir toutes les photos (galerie avec zoom)
+- Lire la description complète
+- Voir le prix et les conditions
+- Consulter la localisation sur une carte
+- Voir les informations du vendeur (nom, adresse)
+- Voir les autres publications du même vendeur
+
+#### Contact Direct avec le Vendeur (Hors Plateforme)
+
+**Boutons de Contact Disponibles :**
+1. **Appeler** : Bouton cliquable ouvrant l'application téléphone avec le numéro pré-rempli
+2. **WhatsApp** : Bouton ouvrant WhatsApp avec message pré-rempli :
+   ```
+   "Bonjour, je suis intéressé(e) par votre publication [Titre] sur LougaLo. Je voudrais plus d'informations."
+   ```
+3. **SMS** : Bouton ouvrant l'application SMS
+4. **Chat en ligne** (optionnel) : Messagerie instantanée sur la plateforme
+5. **Copier le numéro** : Pour utilisation ultérieure
+
+#### Affichage de l'Adresse
+- Adresse complète du vendeur
+- Carte interactive (Google Maps / OpenStreetMap)
+- Bouton "Itinéraire" pour navigation GPS
+- Distance approximative (si géolocalisation activée)
+
+#### Fonctionnalités Supplémentaires
+- Partager une publication (WhatsApp, Facebook, copier le lien)
+- Signaler une publication (contenu inapproprié, arnaque, etc.)
+- Sauvegarder des publications en favoris (stockage local, sans compte)
+- Historique de navigation (stockage local)
+
+**IMPORTANT : Pas besoin de compte**
+- Le visiteur n'a jamais besoin de s'inscrire pour consulter
+- Tous les contacts se font directement avec le vendeur (hors plateforme)
+- La plateforme sert uniquement de vitrine et de mise en relation
+
+---
+
+## 3. CATÉGORIES ET STRUCTURE DES SERVICES
+
+### 3.1 Arborescence Complète des Catégories
+
+#### 🌾 1. AGRICULTURE & ÉLEVAGE
+**Sous-catégories :**
+- **Cultures et Récoltes**
+  - Céréales (mil, maïs, riz, etc.)
+  - Légumes (oignon, tomate, aubergine, etc.)
+  - Fruits (mangue, pastèque, etc.)
+  - Arachides et légumineuses
+  
+- **Élevage**
+  - Bovins (vaches, taureaux, veaux)
+  - Ovins et caprins (moutons, chèvres)
+  - Volailles (poulets, dindes, canards)
+  - Autres animaux
+
+- **Produits Transformés**
+  - Lait et dérivés
+  - Viande et charcuterie
+  - Miel et produits de la ruche
+
+- **Équipements et Intrants**
+  - Matériel agricole
+  - Semences
+  - Engrais et pesticides
+  - Aliments pour bétail
+
+#### 🛍️ 2. COMMERCE & VENTE
+
+**2.1 Mode & Accessoires**
+- Vêtements hommes
+- Vêtements femmes
+- Vêtements enfants
+- Chaussures (hommes, femmes, enfants)
+- Sacs et accessoires
+- Bijoux et montres
+- Tissus et articles de couture
+
+**2.2 Électronique & Téléphonie**
+- Téléphones portables (neufs, occasions)
+- Accessoires téléphonie (coques, écouteurs, chargeurs)
+- Ordinateurs et tablettes
+- Accessoires informatique
+
+**2.3 Électroménager**
+- Gros électroménager (réfrigérateurs, congélateurs, cuisinières)
+- Petit électroménager (mixeurs, fers à repasser, ventilateurs)
+- Climatiseurs et refroidissement
+
+**2.4 Maison & Décoration**
+- Vaisselle et ustensiles de cuisine
+- Meubles (salons, chambres, bureaux)
+- Décoration intérieure
+- Literie (matelas, draps, oreillers)
+- Luminaires
+
+**2.5 Autres Produits**
+- Produits de beauté et cosmétiques
+- Livres et papeterie
+- Jouets et articles pour enfants
+- Articles de sport
+
+#### 🏨 3. HÔTELLERIE & RESTAURATION
+
+**3.1 Hébergement**
+- Hôtels
+- Auberges et pensions
+- Chambres d'hôtes
+- Locations saisonnières
+
+**3.2 Restauration**
+- Restaurants
+- Fast-foods
+- Snacks et sandwicheries
+- Pâtisseries et boulangeries
+- Bars et cafés
+- Traiteurs (événements, cérémonies)
+
+**3.3 Services Associés**
+- Salles de réception
+- Organisation d'événements
+
+#### 📚 4. ÉDUCATION & FORMATION
+
+**4.1 Cours Particuliers**
+- Mathématiques
+- Sciences (Physique, Chimie, SVT)
+- Langues (Français, Anglais, Arabe, etc.)
+- Informatique
+- Autres matières
+
+**4.2 Formations Professionnelles**
+- Formation en informatique
+- Couture et mode
+- Coiffure et esthétique
+- Conduite automobile/moto
+- Langues étrangères
+- Formations diplômantes
+
+**4.3 Soutien Scolaire**
+- Primaire
+- Collège
+- Lycée
+- Université
+
+**4.4 Écoles et Centres**
+- Écoles privées
+- Centres de formation
+- Crèches et garderies
+
+#### 🔨 5. ARTISANAT & MÉTIERS MANUELS
+
+**5.1 Construction**
+- Maçonnerie
+- Carrelage et revêtement
+- Peinture bâtiment
+- Plomberie
+- Électricité bâtiment
+- Menuiserie (bois, aluminium, PVC)
+- Plâtrerie et staff
+- Étanchéité et toiture
+
+**5.2 Fabrication et Réparation**
+- Soudure (fer, inox, aluminium)
+- Ferronnerie et métallerie
+- Tapisserie et ameublement
+- Cordonnerie
+- Couture et retouches
+
+**5.3 Artisanat Traditionnel**
+- Poterie et céramique
+- Vannerie
+- Bijouterie artisanale
+- Maroquinerie
+
+#### 🚗 6. AUTOMOBILE & MÉCANIQUE
+
+**6.1 Réparation et Entretien**
+- Mécanique automobile
+- Mécanique moto
+- Électricité auto
+- Carrosserie et peinture
+- Vulcanisation (réparation pneus)
+- Climatisation automobile
+- Lavage et esthétique auto
+
+**6.2 Vente de Pièces**
+- Pièces détachées auto
+- Pièces détachées moto
+- Pneus et batteries
+- Accessoires auto
+
+**6.3 Services Automobiles**
+- Contrôle technique
+- Dépannage routier
+- Location de voitures
+
+#### 🏠 7. IMMOBILIER
+
+**7.1 Location**
+- Maisons
+- Appartements
+- Studios
+- Chambres
+- Espaces commerciaux (boutiques, bureaux)
+- Terrains
+
+**7.2 Vente**
+- Maisons à vendre
+- Appartements à vendre
+- Terrains à vendre
+- Locaux commerciaux à vendre
+
+**7.3 Services Immobiliers**
+- Agences immobilières
+- Gestion locative
+- Expertise immobilière
+
+#### 👔 8. SERVICES À LA PERSONNE
+
+**8.1 Services Domestiques**
+- Femmes de ménage
+- Cuisinières
+- Gardes d'enfants (nounous)
+- Jardiniers
+- Gardiens
+
+**8.2 Services de Soins**
+- Coiffure à domicile
+- Esthétique à domicile
+- Massage et bien-être
+- Aide aux personnes âgées
+
+**8.3 Autres Services**
+- Blanchisserie et pressing
+- Repassage
+- Coursiers
+- Déménagement
+
+#### 🚌 9. TRANSPORT & VOYAGE
+
+**9.1 Transport de Personnes**
+- Taxis
+- Transport interurbain
+- Location de véhicules avec chauffeur
+- Transport scolaire
+
+**9.2 Transport de Marchandises**
+- Camions
+- Camionnettes
+- Livraison à domicile
+
+**9.3 Agences de Voyage**
+- Billetterie (avion, bus)
+- Organisation de voyages
+- Visas et formalités
+
+#### 💼 10. SERVICES PROFESSIONNELS
+
+**10.1 Services Administratifs**
+- Secrétariat
+- Traduction
+- Rédaction de documents
+- Photocopie et impression
+
+**10.2 Services Juridiques et Comptables**
+- Avocats
+- Notaires
+- Comptables
+- Conseillers fiscaux
+
+**10.3 Services Informatiques**
+- Réparation ordinateurs/téléphones
+- Installation de logiciels
+- Création de sites web
+- Maintenance informatique
+- Dépannage informatique
+
+**10.4 Services de Communication**
+- Photographie (événements, portraits)
+- Vidéographie
+- Graphisme et design
+- Impression et sérigraphie
+- Publicité et marketing
+
+#### 🏥 11. SANTÉ & BIEN-ÊTRE
+
+- Pharmacies
+- Cabinets médicaux
+- Laboratoires d'analyse
+- Opticiens
+- Centres de santé
+- Services paramédicaux (infirmiers, kinés)
+- Médecine traditionnelle
+
+#### ⚡ 12. SERVICES TECHNIQUES
+
+**12.1 Énergie**
+- Installation solaire
+- Électricité générale
+- Groupes électrogènes (vente, location, réparation)
+
+**12.2 Eau et Assainissement**
+- Forage de puits
+- Installation de pompes
+- Assainissement
+- Curage fosses septiques
+
+**12.3 Télécommunications**
+- Installation antennes paraboliques
+- Réparation TV/audio
+- Installation réseaux
+
+#### 🎉 13. ÉVÉNEMENTIEL & LOISIRS
+
+- DJ et sonorisation
+- Animation d'événements
+- Location de matériel (chaises, tables, tentes)
+- Décoration d'événements
+- Salles de sport et fitness
+- Terrains de sport
+- Loisirs et divertissement
+
+#### 🛠️ 14. AUTRES SERVICES
+
+- Services funéraires
+- Sécurité et gardiennage
+- Consulat et ambassades (informations)
+- ONG et associations
+- Tout autre service non catégorisé
+
+### 3.2 Système de Tags et Mots-Clés
+
+En plus des catégories, chaque publication peut avoir des **tags** pour améliorer la recherche :
+- Tags automatiques (générés selon la catégorie)
+- Tags manuels (ajoutés par le vendeur, max 10)
+- Tags de localisation (quartiers de Louga)
+- Tags d'état (neuf, occasion, reconditionné, etc.)
+
+---
+
+## 4. SYSTÈME DE PUBLICATION ET MODÉRATION
+
+### 4.1 Processus Complet de Publication
+
+#### Étape 1 : Création de la Publication par le Vendeur
+
+**Formulaire de Publication :**
+
+```
+┌─────────────────────────────────────────────┐
+│ CRÉER UNE NOUVELLE PUBLICATION              │
+├─────────────────────────────────────────────┤
+│                                             │
+│ 1. INFORMATIONS DE BASE                     │
+│    • Titre* [___________________________]   │
+│    • Catégorie* [Sélectionner ▼]           │
+│    • Sous-catégorie* [Sélectionner ▼]      │
+│                                             │
+│ 2. DESCRIPTION                              │
+│    • Description détaillée* (min 50 car.)   │
+│      [_________________________________]    │
+│      [_________________________________]    │
+│      [_________________________________]    │
+│                                             │
+│ 3. PRIX ET ÉTAT                            │
+│    • Prix* [________] FCFA                 │
+│    • Type de prix: ○ Fixe ○ Négociable    │
+│                     ○ Sur devis            │
+│    • État: ○ Neuf ○ Occasion              │
+│             ○ Reconditionné                │
+│                                             │
+│ 4. IMAGES (1 min, 5 max)                   │
+│    [📷 Ajouter des images]                 │
+│    □ □ □ □ □                               │
+│                                             │
+│ 5. LOCALISATION                            │
+│    • Quartier* [Sélectionner ▼]           │
+│    • Adresse précise [_______________]     │
+│                                             │
+│ 6. DISPONIBILITÉ                           │
+│    • ○ En stock                            │
+│    • ○ Sur commande                        │
+│    • ○ Disponible immédiatement            │
+│                                             │
+│ 7. INFORMATIONS COMPLÉMENTAIRES            │
+│    • Livraison possible? ○ Oui ○ Non      │
+│    • Garantie? ○ Oui ○ Non                │
+│    • Mots-clés [___________] (optionnel)   │
+│                                             │
+│    [Annuler]  [Enregistrer brouillon]      │
+│                        [Publier] ─────────►│
+└─────────────────────────────────────────────┘
+```
+
+**Validation des Champs Obligatoires :**
+- Titre : 10-80 caractères
+- Catégorie et sous-catégorie : obligatoires
+- Description : minimum 50 caractères
+- Prix : obligatoire (sauf "Sur devis")
+- Au moins 1 image
+- Localisation : obligatoire
+
+#### Étape 2 : Vérification Automatique (Système)
+
+Dès que le vendeur clique sur "Publier", le système vérifie :
+
+**Vérifications Techniques :**
+- ✓ Tous les champs obligatoires sont remplis
+- ✓ Les images sont au bon format (JPG, PNG, WebP)
+- ✓ Taille des images < 5 MB chacune
+- ✓ Le texte ne contient pas de mots interdits (liste noire)
+- ✓ Pas de contenu suspect (URL suspectes, spam)
+
+**Vérification du Statut du Vendeur :**
+```
+SI c'est la 1ère publication du vendeur :
+   → Statut: "VALIDÉE AUTOMATIQUEMENT"
+   → Publication mise en ligne immédiatement
+   → Notification vendeur: "✓ Votre publication est en ligne"
+   → Notification admin: "Nouvelle publication (1ère gratuite)"
+
+SINON (2ème publication et plus) :
+   → Statut: "EN ATTENTE DE PAIEMENT"
+   → Calcul des frais selon la catégorie
+   → Notification vendeur avec instructions de paiement
+   → Notification admin: "Publication en attente de paiement"
+```
+
+#### Étape 3 : Processus de Paiement (Pour 2ème publication et +)
+
+**Notification au Vendeur :**
+```
+┌────────────────────────────────────────────┐
+│ 📋 VOTRE PUBLICATION EST EN ATTENTE        │
+├────────────────────────────────────────────┤
+│                                            │
+│ Titre: [Nom de la publication]            │
+│ Catégorie: [Catégorie]                    │
+│                                            │
+│ 💰 MONTANT À PAYER: 2,000 FCFA            │
+│                                            │
+│ Cette publication sera mise en ligne      │
+│ après validation du paiement.             │
+│                                            │
+│ COMMENT PAYER:                             │
+│ 1. Effectuez le paiement par:             │
+│    • Wave: +221 XX XXX XX XX              │
+│    • Orange Money: +221 XX XXX XX XX      │
+│    • Free Money: +221 XX XXX XX XX        │
+│                                            │
+│ 2. Envoyez la preuve de paiement:        │
+│    [📷 Envoyer par WhatsApp]              │
+│    [✉️ Envoyer par Message]               │
+│                                            │
+│ Votre publication sera validée sous 24h   │
+│ après réception du paiement.              │
+│                                            │
+│         [OK, J'ai compris]                 │
+└────────────────────────────────────────────┘
+```
+
+**Actions du Vendeur :**
+1. Effectue le transfert d'argent (Wave/Orange Money/Free Money)
+2. Prend une capture d'écran de la transaction
+3. Envoie la preuve par WhatsApp ou message à l'admin
+4. Attend la validation (sous 24-48h)
+
+#### Étape 4 : Validation du Paiement par l'Admin
+
+**Interface Admin - Paiements en Attente :**
+```
+┌───────────────────────────────────────────────────────┐
+│ PAIEMENTS EN ATTENTE DE VALIDATION                    │
+├───────────────────────────────────────────────────────┤
+│                                                       │
+│ [Nouveau] Mamadou Diallo - 2,000 FCFA               │
+│ Publication: "Téléphone Samsung Galaxy A12"          │
+│ Date demande: 19/10/2025 à 14:30                    │
+│ Moyen: Wave - Reçu envoyé par WhatsApp              │
+│ [Voir le reçu] [Valider ✓] [Rejeter ✗]             │
+│                                                       │
+│ [Nouveau] Aïssa Sarr - 1,500 FCFA                   │
+│ Publication: "Cours de mathématiques à domicile"     │
+│ Date demande: 19/10/2025 à 13:15                    │
+│ Moyen: Orange Money - Reçu envoyé par Message       │
+│ [Voir le reçu] [Valider ✓] [Rejeter ✗]             │
+│                                                       │
+└───────────────────────────────────────────────────────┘
+```
+
+**Process de Validation Admin :**
+1. Admin reçoit notification (WhatsApp/SMS/Email)
+2. Admin consulte la preuve de paiement
+3. Admin vérifie :
+   - Le montant est correct
+   - La transaction est réc

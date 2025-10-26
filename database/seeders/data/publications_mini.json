@@ -1,0 +1,32 @@
+[
+    {
+        "title": "Taureau Gobra Race Pure",
+        "description": "Magnifique taureau Gobra de race pure, 3 ans. Parfait pour reproduction. Vaccinations à jour.",
+        "category": "agriculture",
+        "subcategory": "betail",
+        "location": "Marbat, Louga",
+        "price": 850000,
+        "price_type": "negotiable",
+        "keywords": ["bull", "cattle", "farm"]
+    },
+    {
+        "title": "Moutons Tabaski 2025",
+        "description": "Moutons bien engraissés. Prix: Petit 45K, Moyen 75K, Grand 120K. Réservation avec acompte.",
+        "category": "agriculture",
+        "subcategory": "betail",
+        "location": "Santhiaba, Louga",
+        "price": 75000,
+        "price_type": "negotiable",
+        "is_premium": true,
+        "keywords": ["sheep", "ram", "livestock"]
+    },
+    {
+        "title": "Poulets de Chair - Lot 50",
+        "description": "50 poulets de chair 45 jours. Élevage local sans antibiotiques. Prix dégressif.",
+        "category": "agriculture",
+        "subcategory": "volaille",
+        "location": "Nguinthiou Peulh, Louga",
+        "price": 3500,
+        "keywords": ["chicken", "poultry", "farm"]
+    }
+]
